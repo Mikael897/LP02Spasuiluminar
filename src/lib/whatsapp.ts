@@ -4,8 +4,14 @@ const DEFAULT_WHATSAPP_MESSAGE =
 
 export function whatsappLink(service?: string) {
   const message = service ? `Olá! Quero saber mais sobre ${service}.` : DEFAULT_WHATSAPP_MESSAGE;
+  const params = new URLSearchParams({
+    text: message,
+    utm_source: "LP02",
+    utm_medium: "website",
+    utm_campaign: "LP02",
+  });
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?${params.toString()}`;
 }
 
 export function registrationWhatsAppLink(name: string, phone: string, email: string) {
@@ -13,5 +19,12 @@ export function registrationWhatsAppLink(name: string, phone: string, email: str
     `Olá! Gostaria de me registrar no SpaSu Iluminar.\n\n` +
     `Nome: ${name}\nTelefone: ${phone}\nE-mail: ${email}`;
 
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  const params = new URLSearchParams({
+    text: message,
+    utm_source: "LP02",
+    utm_medium: "website",
+    utm_campaign: "LP02",
+  });
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?${params.toString()}`;
 }

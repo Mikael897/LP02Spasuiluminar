@@ -694,6 +694,7 @@ const pausas: Exp[] = [
     name: "Terapia Capilar",
     whatsappService: "a Terapia Capilar",
     text: "Um cuidado individual voltado ao couro cabeludo, combinado com uma massagem craniana para proporcionar relaxamento e bem-estar.",
+    dur: "50 minutos",
     hoverImage: capilarImage,
   },
   {
@@ -1156,6 +1157,45 @@ function FinalCta() {
             corpo, acalmar a mente e se reconectar com nós mesmos.
           </p>
         </div>
+          <div className="mx-auto mt-10 grid max-w-3xl gap-5 text-left text-sm text-muted-foreground sm:grid-cols-2">
+            <a
+              href="https://www.google.com/maps/place/SpaSu+Iluminar/@-29.8625556,-51.1464876,17z"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 hover:text-foreground"
+            >
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <span>
+                <strong className="block text-foreground">Endereço</strong>
+                R. Secundino Aires, 68, Santo Inácio, Esteio/RS, CEP 93290-140
+              </span>
+            </a>
+            <p className="flex items-start gap-3">
+              <Sun className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <span>
+                <strong className="block text-foreground">Horário</strong>
+                Segunda a sexta, das 8h às 20h
+                <br />
+                Sábado, das 8h às 18h · Domingo fechado
+              </span>
+            </p>
+            <a
+              href="https://www.instagram.com/spasuiluminar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 hover:text-foreground"
+            >
+              <Instagram className="h-5 w-5 shrink-0 text-primary" />
+              <span>
+                <strong className="block text-foreground">Instagram</strong>
+                @spasuiluminar
+              </span>
+            </a>
+            <p className="flex items-center gap-3">
+              <MessageCircle className="h-5 w-5 shrink-0 text-primary" />
+              Atendimento com hora marcada
+            </p>
+          </div>
         <WaButton className="mt-10">Quero agendar meu momento</WaButton>
       </div>
     </section>
@@ -1199,9 +1239,24 @@ function Footer() {
           >
             <MessageCircle className="h-4 w-4" /> WhatsApp
           </a>
-          <p className="flex items-center gap-2">
-            <MapPin className="h-4 w-4" /> Endereço em breve
+          <a
+            href="https://www.google.com/maps/place/SpaSu+Iluminar/@-29.8625556,-51.1464876,17z"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-start gap-2 hover:text-foreground"
+          >
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>R. Secundino Aires, 68, Santo Inácio, Esteio/RS, CEP 93290-140</span>
+          </a>
+          <p className="flex items-start gap-2">
+            <Sun className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>
+              Segunda a sexta, das 8h às 20h
+              <br />
+              Sábado, das 8h às 18h · Domingo fechado
+            </span>
           </p>
+          <p className="text-xs">Atendimento com hora marcada</p>
         </div>
       </div>
       <p className="mt-12 text-center text-xs text-muted-foreground">

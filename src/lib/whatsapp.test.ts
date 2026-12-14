@@ -5,20 +5,25 @@ import { WHATSAPP_NUMBER, registrationWhatsAppLink, whatsappLink } from "./whats
 describe("WhatsApp links", () => {
   it("uses the configured number and the site contact message", () => {
     expect(WHATSAPP_NUMBER).toBe("5551994102121");
-    expect(whatsappLink()).toBe(
-      "https://wa.me/5551994102121?text=Ol%C3%A1!%20Conheci%20o%20SpaSu%20Iluminar%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos.",
+    const url = new URL(whatsappLink());
+    expect(url.origin + url.pathname).toBe("https://wa.me/5551994102121");
+    expect(url.searchParams.get("text")).toBe(
+      "Olá! Conheci o SpaSu Iluminar pelo site e gostaria de saber mais sobre os atendimentos.",
     );
+    expect(url.searchParams.get("utm_source")).toBe("LP02");
+    expect(url.searchParams.get("utm_medium")).toBe("website");
+    expect(url.searchParams.get("utm_campaign")).toBe("LP02");
   });
 
   it("creates a personalized message for a selected service", () => {
-    expect(whatsappLink("a Massagem Terapêutica")).toBe(
-      "https://wa.me/5551994102121?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Massagem%20Terap%C3%AAutica.",
-    );
+    const url = new URL(whatsappLink("a Massagem Terapêutica"));
+    expect(url.searchParams.get("text")).toBe("Olá! Quero saber mais sobre a Massagem Terapêutica.");
+    expect(url.searchParams.get("utm_campaign")).toBe("LP02");
   });
 
   it("creates a registration message with the submitted details", () => {
-    expect(registrationWhatsAppLink("Maria Silva", "(51) 99999-9999", "maria@example.com")).toContain(
-      "Nome%3A%20Maria%20Silva",
-    );
+    const url = new URL(registrationWhatsAppLink("Maria Silva", "(51) 99999-9999", "maria@example.com"));
+    expect(url.searchParams.get("text")).toContain("Nome: Maria Silva");
+    expect(url.searchParams.get("utm_campaign")).toBe("LP02");
   });
 });
